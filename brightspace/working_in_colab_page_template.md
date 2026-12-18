@@ -4,9 +4,9 @@
 HOW TO USE THIS TEMPLATE
 Edit the text below. Replace every {{...}} placeholder. Delete this comment and the label line above
 once the text is yours.
-To post it: create a Content topic named "Working in Colab" in a Resources module, convert this file to
-HTML (for example `pandoc working_in_colab_page_template.md -o page.html`), and paste the HTML into the
-Brightspace editor's source code view. Pasting the text as GitHub renders it also works.
+To post it: create a Content topic named "Working in Colab" in a Resources module, convert this file with
+`uv run --with markdown python scripts/md_to_brightspace_html.py brightspace/working_in_colab_page_template.md`, and paste the HTML into the
+Brightspace editor's source code view.
 -->
 
 # Working in Colab

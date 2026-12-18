@@ -6,8 +6,8 @@ One example notebook that shows how a course notebook can be stored on GitHub an
 
 - `notebooks/colab_github_demo.ipynb` covers the Colab link, posting the notebook and its assignment on Brightspace, the student save and submit steps, installing a package with `%pip install`, reading a data file from this repository, and reading data from the USGS earthquake catalog.
 - `data/pendulum_synthetic.csv` is a small synthetic dataset. Its provenance note is next to it.
-- `brightspace/` holds two markdown templates to edit and post on Brightspace: a Working in Colab page for students and an assignment page with the Colab link and the assignment settings. Section 2 of the notebook explains the setup.
-- `scripts/` holds the scripts that build the dataset and the notebook.
+- `brightspace/` holds markdown templates to edit and post on Brightspace: a Working in Colab page for students, a course schedule, a week page, and an assignment page. Its README explains how the pages become HTML and which HTML rules Brightspace needs. Section 2 of the notebook explains the setup.
+- `scripts/` holds the scripts that build the dataset and the notebook, and `md_to_brightspace_html.py`. That script converts a markdown page to HTML for Brightspace.
 
 This repository was developed using Anthropic tools. The notebook, scripts, and text were drafted with Claude (Anthropic). AI-drafted text carries the label above and, in the notebook, the Courier New typeface. Section 6 of the notebook describes this practice.
 

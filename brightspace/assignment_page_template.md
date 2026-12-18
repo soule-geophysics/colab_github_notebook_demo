@@ -15,8 +15,8 @@ Assignment settings in the Brightspace Assignments tool:
 - Add the assignment to the week's Content module with Add Existing Activities, so the due date
   appears in the course calendar
 
-To post the instructions: convert this file to HTML (for example
-`pandoc assignment_page_template.md -o assignment.html`) and paste the HTML into the INSTRUCTIONS
+To post the instructions: convert this file with
+`uv run --with markdown python scripts/md_to_brightspace_html.py brightspace/assignment_page_template.md` and paste the HTML into the INSTRUCTIONS
 field in the source code view. The Colab link below is already HTML. It opens in a new tab because
 Colab does not load inside a Brightspace frame.
 -->
