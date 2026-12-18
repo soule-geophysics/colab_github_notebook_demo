@@ -37,28 +37,67 @@ cells = [
     nbf.v4.new_markdown_cell(f"{LABEL}\n\n[![Open In Colab]({BADGE})]({COLAB_URL})"),
     md(
         "# Hosting a notebook on GitHub and running it in Colab\n\n"
-        "This notebook shows four steps:\n\n"
-        "1. Opening a notebook stored on GitHub in Google Colab, from a link on Brightspace.\n"
-        "2. Installing a Python package that Colab does not include.\n"
-        "3. Loading a data file stored in the same GitHub repository.\n"
-        "4. Loading data directly from a public data repository (the USGS earthquake catalog).\n\n"
+        "This notebook shows five steps:\n\n"
+        "1. Opening a notebook stored on GitHub in Google Colab.\n"
+        "2. Posting the notebook and its assignment on Brightspace.\n"
+        "3. Installing a Python package that Colab does not include.\n"
+        "4. Loading a data file stored in the same GitHub repository.\n"
+        "5. Loading data directly from a public data repository (the USGS earthquake catalog).\n\n"
         "The last two sections describe how AI-drafted text is labeled and how datasets are cited.\n\n"
         "Students need a free Google account and a web browser. Nothing is installed on their computers."
     ),
     md(
-        "## 1. From Brightspace to Colab\n\n"
+        "## 1. Opening a GitHub notebook in Colab\n\n"
         "Colab opens any notebook in a public GitHub repository from a URL with this pattern:\n\n"
         "```\nhttps://colab.research.google.com/github/<owner>/<repo>/blob/<branch>/<path to notebook>\n```\n\n"
         f"For this notebook the URL is:\n\n```\n{COLAB_URL}\n```\n\n"
-        "On Brightspace, paste that URL as a link in a Content module or in the assignment instructions. "
-        "The badge at the top of this notebook is the same link.\n\n"
+        "The badge at the top of this notebook is the same link. "
+        "Section 2 shows where the link goes on Brightspace.\n\n"
         "When a student opens the link, Colab shows a read-only copy. "
         "The student chooses **File > Save a copy in Drive** and works in that copy. "
         "To submit, the student chooses **File > Download > Download .ipynb** and uploads the file to the Brightspace assignment. "
         "The copy on GitHub never changes, so every student starts from the same version."
     ),
     md(
-        "## 2. Installing a package Colab does not include\n\n"
+        "## 2. Posting the notebook on Brightspace\n\n"
+        "Brightspace holds the links, the assignment, and the grades. Colab only runs the code. "
+        "These steps follow the setup used in GEOL 333/714 at Queens College on CUNY Brightspace. "
+        "The `brightspace/` folder of this repository has two markdown templates to edit and paste: "
+        "`working_in_colab_page_template.md` and `assignment_page_template.md`.\n\n"
+        "**A Working in Colab page, once per course.** "
+        "One Content page in a Resources module explains the Colab steps that are the same for every assignment. "
+        "Each assignment page then carries only what is specific to that assignment. "
+        "The page covers:\n\n"
+        "- Colab is a Google service. A CUNY login does not work on it. A personal Google account does.\n"
+        "- Students should use one Google account. With several signed in, **Save a copy in Drive** saves to the default account. "
+        "The account in use is shown at the top right of the Colab window.\n"
+        "- Colab warns that the notebook was not authored by Google. "
+        "The warning appears for every notebook from outside Google. Students choose to run it anyway.\n"
+        "- **File > Save a copy in Drive**, then work only in the copy.\n"
+        "- How to submit.\n\n"
+        "**The Colab link.** "
+        "The Colab URL from section 1 goes in the assignment instructions and on the week's Content page. "
+        "Colab refuses to load inside a frame, so the link must open in a new tab. "
+        "In the Brightspace HTML editor, switch to the source code view and write the link this way:\n\n"
+        "```html\n"
+        '<a href="https://colab.research.google.com/github/OWNER/REPO/blob/main/notebooks/NOTEBOOK.ipynb"\n'
+        '   target="_blank" rel="noopener">Open HW1 in Colab</a>\n'
+        "```\n\n"
+        "**The assignment.** In the Brightspace Assignments tool:\n\n"
+        "- Submission type: file submission, individual.\n"
+        "- Allowed file type: `.ipynb`.\n"
+        "- Turnitin or other similarity checking: off for notebook submissions.\n"
+        "- Attach the dataset CSV to the assignment. "
+        "If the data URL is unreachable, students download the file from the assignment and upload it to Colab.\n"
+        "- Add the assignment to the week's Content module with **Add Existing Activities**. "
+        "The due date then appears in the course calendar.\n\n"
+        "**Submissions.** "
+        "Students choose **File > Download > Download .ipynb** and upload the file, named `HWn_LASTNAME.ipynb`. "
+        "The uploaded file is a fixed copy of the work at the time of submission. "
+        "A link to a Drive copy would not be fixed, because the student can keep editing it after the deadline."
+    ),
+    md(
+        "## 3. Installing a package Colab does not include\n\n"
         "Colab includes NumPy, pandas, Matplotlib, Plotly, SciPy, and many other common packages. "
         "A package that is not included can be installed with `%pip install` at the top of the notebook. "
         "The install lasts only for the current session, so the cell runs again each time the notebook is opened. "
@@ -68,7 +107,7 @@ cells = [
         "%pip install -q obspy\n\nimport obspy\nprint('ObsPy', obspy.__version__)"
     ),
     md(
-        "## 3. Data stored in the GitHub repository\n\n"
+        "## 4. Data stored in the GitHub repository\n\n"
         "Small files (up to a few tens of megabytes) can live in the repository next to the notebook. "
         "The notebook reads them from their raw GitHub URL. "
         "The file here is a synthetic pendulum dataset: five string lengths, five trials each."
@@ -98,7 +137,7 @@ cells = [
         "fig.show()"
     ),
     md(
-        "## 4. Data from a public data repository\n\n"
+        "## 5. Data from a public data repository\n\n"
         "Larger or continually updated datasets stay with the agency that maintains them. "
         "The notebook requests them by URL. "
         "This cell asks the USGS earthquake catalog for all magnitude 5 and larger earthquakes in January 2025 and returns them as a CSV table. "
@@ -123,7 +162,7 @@ cells = [
         "fig.show()"
     ),
     md(
-        "## 5. Disclosing AI use\n\n"
+        "## 6. Disclosing AI use\n\n"
         "Text drafted with an AI tool is marked in two ways. "
         "First, the block of text begins with an italic label, the same one at the top of this notebook:\n\n"
         "```\n" + LABEL + "\n```\n\n"
@@ -141,7 +180,7 @@ cells = [
         "A student who used an AI tool states in one sentence at the end of the assignment what it was used for."
     ),
     md(
-        "## 6. Citing datasets\n\n"
+        "## 7. Citing datasets\n\n"
         "Every dataset a notebook uses has a provenance note in the `data/` folder. "
         "The note is named after the dataset, for example `pendulum_synthetic_PROVENANCE.md`. "
         "It records:\n\n"
@@ -152,7 +191,7 @@ cells = [
         "- any edits made to the data, and the script that made them,\n"
         "- the columns and their units.\n\n"
         "A dataset read from an outside service also gets a provenance note, even though no copy is stored in the repository. "
-        "The USGS catalog in section 4 is an example. "
+        "The USGS catalog in section 5 is an example. "
         "In the notebook, each dataset is cited in the cell that loads it. "
         "All datasets are listed again in the Sources cell at the end.\n\n"
         "When a data provider asks for a specific citation, that citation is used as written. "
