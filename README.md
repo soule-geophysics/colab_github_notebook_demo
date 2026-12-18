@@ -9,3 +9,7 @@ One example notebook that shows how a course notebook can be stored on GitHub an
 - `scripts/` holds the scripts that build the dataset and the notebook.
 
 To reuse it, copy the repository, put your notebooks in `notebooks/` and your small data files in `data/`, and post each notebook's Colab link on Brightspace.
+
+## License
+
+Text, data, and figures in this repository are licensed CC BY 4.0 (see `LICENSE`). The code, including the code in the notebook, is licensed under the MIT License (see `LICENSE-CODE`).
