@@ -1,0 +1,11 @@
+*AI-generated draft (Claude, Anthropic) — for review. All parameters and figures are derived from version-controlled scripts and data.*
+
+# Colab notebook hosting demo
+
+One example notebook that shows how a course notebook can be stored on GitHub and run in Google Colab.
+
+- `notebooks/colab_github_demo.ipynb` covers the Colab link to post on Brightspace, the student save and submit steps, installing a package with `%pip install`, reading a data file from this repository, and reading data from the USGS earthquake catalog.
+- `data/pendulum_synthetic.csv` is a small synthetic dataset. Its provenance note is next to it.
+- `scripts/` holds the scripts that build the dataset and the notebook.
+
+To reuse it, copy the repository, put your notebooks in `notebooks/` and your small data files in `data/`, and post each notebook's Colab link on Brightspace.
