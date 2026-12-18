@@ -1,36 +1,20 @@
 """Build notebooks/colab_github_demo.ipynb from the cell text below.
 
-Set OWNER and REPO to the GitHub location before publishing; they fill the
-Open-in-Colab link and the raw data URL.
+OWNER and REPO, set in notebook_common.py, fill the Open-in-Colab link and
+the raw data URL.
 """
 
 from pathlib import Path
 
 import nbformat as nbf
+from notebook_common import BADGE, BRANCH, LABEL, OWNER, REPO, md
 
-OWNER = "soule-geophysics"
-REPO = "colab_github_notebook_demo"
-BRANCH = "main"
 NB_PATH = "notebooks/colab_github_demo.ipynb"
 
 COLAB_URL = (
     f"https://colab.research.google.com/github/{OWNER}/{REPO}/blob/{BRANCH}/{NB_PATH}"
 )
 RAW_CSV = f"https://raw.githubusercontent.com/{OWNER}/{REPO}/{BRANCH}/data/pendulum_synthetic.csv"
-BADGE = "https://colab.research.google.com/assets/colab-badge.svg"
-
-LABEL = (
-    "*AI-generated draft (Claude, Anthropic) — for review. "
-    "All parameters and figures are derived from version-controlled scripts and data.*"
-)
-
-
-def md(text: str) -> nbf.NotebookNode:
-    """Markdown cell in Courier New, per the AI-text disclosure convention."""
-    body = (
-        f"<span style=\"font-family: 'Courier New', monospace;\">\n\n{text}\n\n</span>"
-    )
-    return nbf.v4.new_markdown_cell(body)
 
 
 cells = [
@@ -63,7 +47,9 @@ cells = [
         "Brightspace holds the links, the assignment, and the grades. Colab only runs the code. "
         "These steps follow the setup used in GEOL 333/714 at Queens College on CUNY Brightspace. "
         "The `brightspace/` folder of this repository holds markdown templates to edit: "
-        "a Working in Colab page, a course schedule, a week page, and an assignment page. "
+        "a Start Here page, a Working in Colab page, a course schedule, a week page, an assignment page, "
+        "and a datasets page. "
+        "`notebooks/homework_template.ipynb` is a blank homework notebook. "
         "Its README explains how a markdown page becomes HTML for the Brightspace editor, "
         "and `scripts/md_to_brightspace_html.py` does the conversion.\n\n"
         "**A Working in Colab page, once per course.** "
@@ -192,6 +178,7 @@ cells = [
         "- the exact query or download URL and the date the data were retrieved,\n"
         "- any edits made to the data, and the script that made them,\n"
         "- the columns and their units.\n\n"
+        "`data/provenance_note_template.md` is a blank note to copy. "
         "A dataset read from an outside service also gets a provenance note, even though no copy is stored in the repository. "
         "The USGS catalog in section 5 is an example. "
         "In the notebook, each dataset is cited in the cell that loads it. "

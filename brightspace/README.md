@@ -8,6 +8,10 @@
 | `course_schedule_template.md` | Course Schedule page |
 | `week_page_template.md` | One page per week, first topic in the week's module |
 | `assignment_page_template.md` | Instructions for one assignment, with its Colab link and settings |
+| `start_here_page_template.md` | First page students open: first-week steps, course layout, where to get help |
+| `datasets_page_template.md` | One Resources page listing every dataset with its link and citation |
+
+Two related templates live elsewhere in the repository: `notebooks/homework_template.ipynb` (a blank homework notebook) and `data/provenance_note_template.md` (a blank provenance note for a dataset).
 
 ## From markdown to Brightspace
 
