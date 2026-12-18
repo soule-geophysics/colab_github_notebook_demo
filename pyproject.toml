@@ -1,0 +1,12 @@
+[project]
+name = "colab-github-notebook-demo"
+version = "0.1.0"
+description = "Example: a GitHub-hosted notebook opened in Google Colab from a Brightspace link"
+requires-python = ">=3.9"
+dependencies = ["numpy", "pandas", "plotly", "nbformat", "markdown"]
+
+[dependency-groups]
+dev = ["pytest", "nbclient", "ipykernel", "ruff"]
+
+[tool.uv]
+package = false

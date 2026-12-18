@@ -1,3 +1,5 @@
+*AI-generated draft (Claude, Anthropic) — for review. All parameters and figures are derived from version-controlled scripts and data.*
+
 # USGS earthquake catalog query (January 2025, M5+): Provenance
 
 No copy of these data is stored in this repository. The notebook requests them from USGS each time it runs.
@@ -7,6 +9,9 @@ U.S. Geological Survey, Earthquake Hazards Program. Advanced National Seismic Sy
 
 ## Citation
 U.S. Geological Survey. (2017). *Advanced National Seismic System (ANSS) Comprehensive Catalog*. U.S. Geological Survey. https://doi.org/10.5066/F7MS3QZH
+
+## Acknowledgment
+The ANSS Comprehensive Catalog combines earthquake solutions from the USGS and contributing seismic networks.
 
 ## License
 U.S. Government work, public domain.
@@ -27,5 +32,4 @@ USGS revises the catalog as events are reviewed. A later run of the same query c
 |---|---|---|
 | `latitude`, `longitude` | degrees | epicenter |
 | `depth` | km | hypocenter depth |
-| `mag` | magnitude | event magnitude (`magType` gives the scale) |
 | `place` | text | USGS region description |

@@ -8,7 +8,7 @@ Replace the {{...}} placeholders and the pendulum example with an assignment.
 from pathlib import Path
 
 import nbformat as nbf
-from notebook_common import BADGE, BRANCH, LABEL, OWNER, REPO, md
+from notebook_common import BADGE, BRANCH, OWNER, REPO, md
 
 NB_PATH = "notebooks/homework_template.ipynb"
 COLAB_URL = (
@@ -17,12 +17,12 @@ COLAB_URL = (
 RAW_CSV = f"https://raw.githubusercontent.com/{OWNER}/{REPO}/{BRANCH}/data/pendulum_synthetic.csv"
 
 cells = [
-    nbf.v4.new_markdown_cell(
-        f"{LABEL}\n\n"
+    md(
         "**Template notes (delete this cell before posting).** "
         "Replace every `{{...}}` placeholder. "
         "The pendulum example shows one worked part; replace it with your own parts. "
-        "When the text is yours, delete the label above and the Courier New spans. "
+        "When the text of a cell is yours, delete that cell's label and Courier New span. "
+        "Keep answer keys out of this notebook and out of any public repository. "
         "Change the badge link below to the notebook's own path."
     ),
     nbf.v4.new_markdown_cell(f"[![Open In Colab]({BADGE})]({COLAB_URL})"),
@@ -46,7 +46,8 @@ cells = [
         "## What you will hand in\n\n"
         "This notebook, with every code cell run and every *(Your answer)* cell filled in.\n\n"
         "## Use of AI tools\n\n"
-        "{{Your course AI policy in one or two sentences.}} "
+        "{{Your course AI policy in one or two sentences. "
+        "Colab includes a built-in AI assistant (Gemini); say whether students may use it.}} "
         "If you used an AI tool, say in one sentence in the Reflection section what you used it for."
     ),
     md(

@@ -24,7 +24,7 @@ Add the week's assignment to the same module with Add Existing Activities.
 
 ## Notebook and data
 
-- In-class notebook: <a href="https://colab.research.google.com/github/{{OWNER}}/{{REPO}}/blob/main/notebooks/{{NOTEBOOK}}.ipynb" target="_blank" rel="noopener">Open in Colab</a>
+- In-class notebook: <a href="https://colab.research.google.com/github/{{OWNER}}/{{REPO}}/blob/main/notebooks/{{NOTEBOOK}}.ipynb" target="_blank" rel="noopener">Open the Week {{N}} notebook in Colab</a>
 - Dataset: [{{data.csv}}](https://raw.githubusercontent.com/{{OWNER}}/{{REPO}}/main/data/{{data.csv}}). Data source: {{citation, with DOI if it has one}}.
 
 ## Assignments

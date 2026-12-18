@@ -36,13 +36,13 @@ The conversion script applies the first four rules. The others are for anything 
 
 - **Paste a fragment, not a full document.** No `<html>`, `<head>`, or `<body>` tags. Brightspace supplies them.
 - **Links that leave Brightspace open in a new tab.** Brightspace shows each page inside a frame. Colab, YouTube, and many other sites refuse to load inside a frame and show an error instead. Write external links as `<a href="..." target="_blank" rel="noopener">`. Links to other Brightspace pages can stay in the frame.
-- **Styles go on the element.** Brightspace does not load outside style sheets, and a `<style>` block may be removed. Write the style on the element itself, for example `<table style="border-collapse:collapse;">`. Without it, tables show no borders.
+- **Styles go on the element.** A style written on the element itself stays with the element when the fragment is pasted. Write the style on the element, for example `<table style="border-collapse:collapse;">`. Without it, tables show no borders.
 - **Notes to yourself go in HTML comments** (`<!-- ... -->`). The script removes them, so they never reach students.
 - **Table header cells carry `scope="col"`.** Screen readers use it to read each cell with its column name.
 - **Headings go in order.** One `#` heading per page, then `##`, then `###`. Do not skip a level to get a smaller font. Screen readers use headings to move through a page.
 - **Every image has alt text** that says what the image shows: `![Map of the survey lines](figure.png)` in markdown, or `alt="..."` in HTML.
 - **Link text names the destination.** "Open HW1 in Colab", not "click here".
-- **Check the page after pasting.** The editor sometimes changes pasted HTML. If a link stops opening in a new tab, check the `target` attribute in the source code view.
+- **Check the page after pasting.** If a link does not open in a new tab, check its `target` attribute in the source code view.
 
 ## AI disclosure on these pages
 

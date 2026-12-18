@@ -40,7 +40,10 @@ cells = [
         "When a student opens the link, Colab shows a read-only copy. "
         "The student chooses **File > Save a copy in Drive** and works in that copy. "
         "To submit, the student chooses **File > Download > Download .ipynb** and uploads the file to the Brightspace assignment. "
-        "The copy on GitHub never changes, so every student starts from the same version."
+        "The notebook on GitHub changes only when the instructor pushes a change. "
+        "To keep an assignment fixed while students work on it, link to a tagged release instead of `main`. "
+        "Create a tag (for example `fall-2026-hw1`) and put it in place of `main` in the URL:\n\n"
+        "```\nhttps://colab.research.google.com/github/<owner>/<repo>/blob/fall-2026-hw1/<path to notebook>\n```"
     ),
     md(
         "## 2. Posting the notebook on Brightspace\n\n"
@@ -57,12 +60,32 @@ cells = [
         "Each assignment page then carries only what is specific to that assignment. "
         "The page covers:\n\n"
         "- Colab is a Google service. A CUNY login does not work on it. A personal Google account does.\n"
-        "- Students should use one Google account. With several signed in, **Save a copy in Drive** saves to the default account. "
-        "The account in use is shown at the top right of the Colab window.\n"
+        "- Students should use one Google account. With several signed in, **Save a copy in Drive** saves to the account active in that browser window. "
+        "Students check the email address under the profile icon at the top right before they save.\n"
         "- Colab warns that the notebook was not authored by Google. "
-        "The warning appears for every notebook from outside Google. Students choose to run it anyway.\n"
+        "The warning appears for every notebook from outside Google. "
+        "Students choose to run it anyway only for a notebook opened from the course's own Brightspace link. "
+        "They do not bypass the warning for notebooks from other sources. "
+        "They do not grant access to their Google Drive or account unless the assignment says why it is needed.\n"
         "- **File > Save a copy in Drive**, then work only in the copy.\n"
         "- How to submit.\n\n"
+        "**Privacy and accounts.** "
+        "Colab runs under Google's own terms of service, not under an agreement with the college. "
+        "Student work, and any file a student uploads, is stored in the student's Google Drive. "
+        "Before requiring Colab, confirm the campus policy on student data and third-party services with the campus IT or privacy office. "
+        "Tell students not to put personal information in their notebooks. "
+        "Offer another route for a student who cannot or will not use a Google account: "
+        "download the `.ipynb` file and run it in Jupyter on a lab computer or a personal computer, then submit it the same way. "
+        "Student work goes only to Brightspace. It never goes into the public repository or anywhere else outside Brightspace.\n\n"
+        "**Other points to tell students.** "
+        "Colab is free, and no paid tier is needed for the course notebooks. "
+        "It needs an internet connection, and an idle session disconnects after a period without activity. "
+        "Saved copies keep the student's work, but variables and uploaded files are lost when the session ends. "
+        "Colab includes a built-in AI assistant (Gemini). "
+        "The course AI policy should say whether students may use it.\n\n"
+        "**Keep answer keys out of the public repository.** "
+        "Anything pushed to a public repository can be read by anyone, including earlier versions in its history. "
+        "Keys, rubrics with answers, and grades stay in Brightspace or in private storage.\n\n"
         "**The Colab link.** "
         "The Colab URL from section 1 goes in the assignment instructions and on the week's Content page. "
         "Colab refuses to load inside a frame, so the link must open in a new tab. "
@@ -89,14 +112,17 @@ cells = [
         "Colab includes NumPy, pandas, Matplotlib, Plotly, SciPy, and many other common packages. "
         "A package that is not included can be installed with `%pip install` at the top of the notebook. "
         "The install lasts only for the current session, so the cell runs again each time the notebook is opened. "
-        "The example below installs ObsPy, a seismology package."
+        "The example below installs ObsPy, a seismology package (Beyreuther et al., 2010; LGPL-3.0 license). "
+        "The version number is fixed, so every student gets the same version."
     ),
     nbf.v4.new_code_cell(
-        "%pip install -q obspy\n\nimport obspy\nprint('ObsPy', obspy.__version__)"
+        "%pip install -q obspy==1.5.2\n\nimport obspy\nprint('ObsPy', obspy.__version__)"
     ),
     md(
         "## 4. Data stored in the GitHub repository\n\n"
-        "Small files (up to a few tens of megabytes) can live in the repository next to the notebook. "
+        "Small files can live in the repository next to the notebook. "
+        "GitHub warns about files larger than 50 MB and rejects files larger than 100 MB. "
+        "Files added through the GitHub web page are limited to 25 MB. "
         "The notebook reads them from their raw GitHub URL. "
         "The file here is a synthetic pendulum dataset: five string lengths, five trials each."
     ),
@@ -125,6 +151,12 @@ cells = [
         "fig.show()"
     ),
     md(
+        "**Figure description:** A scatter plot with pendulum length (m, 0.4 to 1.2) on the x-axis "
+        "and period squared (s², about 1.5 to 4.9) on the y-axis. "
+        "Each marker is one trial, five at each of five lengths. "
+        "A straight least-squares line runs through the points. Its slope gives g."
+    ),
+    md(
         "## 5. Data from a public data repository\n\n"
         "Larger or continually updated datasets stay with the agency that maintains them. "
         "The notebook requests them by URL. "
@@ -134,7 +166,8 @@ cells = [
         "USGS revises the catalog as events are reviewed, so the count can change slightly over time.\n\n"
         "Data source: U.S. Geological Survey (2017), Advanced National Seismic System (ANSS) "
         "Comprehensive Catalog, https://doi.org/10.5066/F7MS3QZH. "
-        "Provenance note: `data/usgs_comcat_2025_01_m5_PROVENANCE.md`."
+        "Provenance note: `data/usgs_comcat_2025_01_m5_PROVENANCE.md`. "
+        "The catalog combines solutions from the USGS and contributing seismic networks."
     ),
     nbf.v4.new_code_cell(
         "USGS_URL = (\n"
@@ -148,6 +181,12 @@ cells = [
         '                     labels={"depth": "Depth (km)"},\n'
         '                     title="USGS catalog: M5+ earthquakes, January 2025")\n'
         "fig.show()"
+    ),
+    md(
+        "**Figure description:** A world map with one marker for each magnitude 5 or larger earthquake in January 2025. "
+        "Marker color shows depth, from about 6 to 608 km, on the viridis scale from dark (shallow) to yellow (deep). "
+        "The markers follow plate boundaries, and about two-thirds of them lie around the Pacific. "
+        "Hovering over a marker shows the USGS place name."
     ),
     md(
         "## 6. Disclosing AI use\n\n"
@@ -194,7 +233,11 @@ cells = [
         "Provenance note: `data/pendulum_synthetic_PROVENANCE.md`.\n"
         "- Earthquake data: U.S. Geological Survey (2017), Advanced National Seismic System (ANSS) "
         "Comprehensive Catalog, https://doi.org/10.5066/F7MS3QZH (public domain). "
-        "Provenance note: `data/usgs_comcat_2025_01_m5_PROVENANCE.md`."
+        "Provenance note: `data/usgs_comcat_2025_01_m5_PROVENANCE.md`.\n"
+        "- ObsPy: Beyreuther, M., Barsch, R., Krischer, L., Megies, T., Behr, Y., & Wassermann, J. (2010). "
+        "ObsPy: A Python Toolbox for Seismology. *Seismological Research Letters*, 81(3), 530–533. "
+        "https://doi.org/10.1785/gssrl.81.3.530. LGPL-3.0 license.\n"
+        "- NumPy, pandas, and Plotly: open-source Python libraries included in Colab (BSD and MIT licenses)."
     ),
 ]
 

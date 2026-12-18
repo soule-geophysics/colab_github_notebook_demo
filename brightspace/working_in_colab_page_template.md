@@ -17,12 +17,24 @@ Every homework notebook in this course runs in Google Colab, in your web browser
 
 Colab is a Google service. Your CUNY login does not work on it. Any Google account works, including a personal Gmail account.
 
-Use one Google account for this course, and check which one is active. If you are signed in to more than one, Colab opens in whichever account Google treats as your default, and your saved copy goes to that account's Drive. The account in use is shown in the circle at the top right of the Colab window.
+Use one Google account for this course, and check which one is active. If you are signed in to more than one, your saved copy goes to the Drive of the account active in that browser window. Before you save, click the profile icon at the top right of the Colab window and check the email address it shows.
+
+## Your privacy
+
+Colab is run by Google under Google's terms of service, not under an agreement with the college. Your notebook copies, and any files you upload, are stored in your own Google Drive.
+
+- Do not put personal information in a notebook, beyond your name in the file name.
+- Submit your work only through Brightspace. Do not post it in a public place.
+- If you cannot or prefer not to use a Google account, tell me. You can download the notebook and run it in Jupyter on a lab computer or your own computer, and submit it the same way.
+
+Colab is free. You do not need a paid plan for this course. Colab includes an AI assistant (Gemini). {{Say whether students may use it, following the course AI policy.}}
 
 ## Opening the notebook
 
 1. Open the notebook from the link on its assignment page. It opens in a new tab, in a read-only view.
 2. Colab warns that the notebook was not authored by Google and asks you to review it before running. The warning appears for every notebook from outside Google. This notebook is {{your instructor's / mine}}, and all of its code is on your screen. Choose to run it anyway.
+
+Do this only for notebooks opened from a link on this course's Brightspace pages. Do not bypass the warning for notebooks from other sources. If a notebook asks for access to your Google Drive or your Google account, do not grant it unless the assignment says why it is needed.
 
 ## Saving your copy
 

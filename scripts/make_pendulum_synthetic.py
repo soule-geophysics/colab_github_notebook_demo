@@ -12,7 +12,7 @@ import pandas as pd
 G = 9.81  # m/s^2
 LENGTHS_M = (0.40, 0.60, 0.80, 1.00, 1.20)
 TRIALS = 5
-NOISE_S = 0.02  # standard deviation of one ten-swing stopwatch time, s
+NOISE_S = 0.02  # s, per-period noise SD; the ten-swing time gets 10 * NOISE_S = 0.2 s
 SEED = 20261218
 
 
