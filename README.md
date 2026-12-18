@@ -8,6 +8,10 @@ One example notebook that shows how a course notebook can be stored on GitHub an
 - `data/pendulum_synthetic.csv` is a small synthetic dataset. Its provenance note is next to it.
 - `scripts/` holds the scripts that build the dataset and the notebook.
 
+This repository was developed using Anthropic tools. The notebook, scripts, and text were drafted with Claude (Anthropic). AI-drafted text carries the label above and, in the notebook, the Courier New typeface. Section 5 of the notebook describes this practice.
+
+Each dataset has a provenance note in `data/`, including the USGS catalog data the notebook reads from USGS. Section 6 of the notebook describes how datasets are cited.
+
 To reuse it, copy the repository, put your notebooks in `notebooks/` and your small data files in `data/`, and post each notebook's Colab link on Brightspace.
 
 ## License
